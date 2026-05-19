@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>container query プレイグラウンド</title>
+  <meta name="description" content="親要素のサイズを変えて CSS Container Queries (@container) の挙動を視覚的に試せるプレイグラウンド">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>container query プレイグラウンド</h1>
+    <p class="lead">親要素を直接リサイズして <code>@container</code> の挙動を目で確かめる</p>
+  </header>
+
+  <main class="layout">
+    <section class="preview-wrapper">
+      <div class="preview-header">
+        <p class="size-display">親サイズ: <span id="size-text">— × —</span></p>
+        <p class="hint">右下のハンドルをドラッグして親要素をリサイズ</p>
+      </div>
+      <div class="resizable" id="resizable">
+        <div class="preview-container" id="preview-container"></div>
+        <div class="resize-handle" id="resize-handle" role="separator" aria-label="リサイズハンドル" tabindex="0"></div>
+      </div>
+    </section>
+
+    <aside class="controls">
+      <section class="control-group">
+        <h2>プリセット</h2>
+        <div class="preset-buttons">
+          <button type="button" class="preset-btn is-active" data-preset="card-grid">カードグリッド</button>
+          <button type="button" class="preset-btn" data-preset="sidebar">サイドバー切替</button>
+          <button type="button" class="preset-btn" data-preset="font-size">フォントサイズ可変</button>
+        </div>
+      </section>
+
+      <section class="control-group">
+        <h2>親コンテナ設定</h2>
+        <label class="field">
+          <span class="field-label">container-type</span>
+          <select id="container-type">
+            <option value="inline-size">inline-size</option>
+            <option value="size">size</option>
+            <option value="normal">normal</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field-label">container-name <small>（英数字・ハイフン・アンダースコアのみ）</small></span>
+          <input type="text" id="container-name" value="cqp" autocomplete="off" pattern="[A-Za-z_][A-Za-z0-9_\-]*">
+          <span class="field-error" id="container-name-error" aria-live="polite"></span>
+        </label>
+      </section>
+
+      <section class="control-group">
+        <h2>プレビュー設定</h2>
+        <label class="field">
+          <span class="field-label">子要素の数（1〜30）</span>
+          <input type="number" id="children-count" min="1" max="30" value="6">
+        </label>
+      </section>
+
+      <section class="control-group">
+        <div class="group-header">
+          <h2>@container ルール</h2>
+          <button type="button" id="add-rule" class="add-btn">+ 追加</button>
+        </div>
+        <div id="rules-list" class="rules-list"></div>
+        <p class="empty-rules" id="empty-rules" hidden>ルール未定義（「+ 追加」でブレークポイントを足してください）</p>
+      </section>
+
+      <section class="control-group">
+        <h2>子要素ベーススタイル</h2>
+        <textarea id="base-style" rows="6" spellcheck="false"></textarea>
+      </section>
+
+      <section class="control-group">
+        <button type="button" id="reset-btn" class="reset-btn">プリセットを再適用</button>
+      </section>
+    </aside>
+  </main>
+
+  <section class="output">
+    <div class="output-header">
+      <h2>生成 CSS</h2>
+      <button type="button" id="copy-css" class="copy-btn">コピー</button>
+    </div>
+    <pre id="css-output"></pre>
+  </section>
+
+  <footer class="site-footer">
+    <p>バニラ HTML / CSS / JS、依存ライブラリゼロ。<a href="https://github.com/enu-dev" target="_blank" rel="noopener">@enu-dev</a></p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
